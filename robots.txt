@@ -1,0 +1,6 @@
+User-Agent: *
+Allow: /
+Disallow: /app/
+Disallow: /admin/
+
+Sitemap: https://devcognix1117.github.io/Tradingwave21/sitemap.xml
