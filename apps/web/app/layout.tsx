@@ -5,21 +5,25 @@ import { Providers } from "./providers";
 import { themeInitScript } from "@/lib/theme";
 import { SITE_NAME, SITE_URL, TAGLINE } from "@/lib/site";
 
-/* IBM Plex Sans (SIL Open Font License 1.1), self-hosted from @fontsource-variable. One family for the whole UI;
-   its default figures are tabular, so prices line up in columns. Plex Mono is used only for code. */
+/* Inter (UI and body) and Inter Tight (display), SIL Open Font License 1.1, self-hosted from @fontsource-variable.
+   IBM Plex Mono is used for small uppercase labels and code. */
 const sans = localFont({
   src: [
-    { path: "../node_modules/@fontsource-variable/ibm-plex-sans/files/ibm-plex-sans-latin-wght-normal.woff2", weight: "100 700", style: "normal" },
-    { path: "../node_modules/@fontsource-variable/ibm-plex-sans/files/ibm-plex-sans-latin-wght-italic.woff2", weight: "100 700", style: "italic" },
+    { path: "../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2", weight: "100 900", style: "normal" },
+    { path: "../node_modules/@fontsource-variable/inter/files/inter-latin-wght-italic.woff2", weight: "100 900", style: "italic" },
   ],
   variable: "--font-sans", display: "swap", fallback: ["system-ui", "-apple-system", "Segoe UI", "Roboto", "Arial", "sans-serif"],
 });
 const sansExt = localFont({
-  src: [{ path: "../node_modules/@fontsource-variable/ibm-plex-sans/files/ibm-plex-sans-latin-ext-wght-normal.woff2", weight: "100 700", style: "normal" }],
+  src: [{ path: "../node_modules/@fontsource-variable/inter/files/inter-latin-ext-wght-normal.woff2", weight: "100 900", style: "normal" }],
   variable: "--font-sans-ext", display: "swap", preload: false, declarations: [{ prop: "unicode-range", value: "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF" }],
 });
+const display = localFont({
+  src: [{ path: "../node_modules/@fontsource-variable/inter-tight/files/inter-tight-latin-wght-normal.woff2", weight: "100 900", style: "normal" }],
+  variable: "--font-display", display: "swap", fallback: ["system-ui", "-apple-system", "Segoe UI", "Roboto", "Arial", "sans-serif"],
+});
 const mono = localFont({
-  src: [{ path: "../node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2", weight: "400", style: "normal" }],
+  src: [{ path: "../node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2", weight: "400", style: "normal" }, { path: "../node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-500-normal.woff2", weight: "500", style: "normal" }],
   variable: "--font-mono", display: "swap", preload: false, fallback: ["ui-monospace", "SFMono-Regular", "Menlo", "monospace"],
 });
 
@@ -34,10 +38,10 @@ export const metadata: Metadata = {
   openGraph: { type: "website", siteName: SITE_NAME, title: `${SITE_NAME}: ${TAGLINE}`, description: DESCRIPTION, url: `${SITE_URL}/`, locale: "en_IN", images: [{ url: `${SITE_URL}/og.png`, width: 1200, height: 630, alt: `${SITE_NAME}: ${TAGLINE}` }] },
   twitter: { card: "summary_large_image", title: `${SITE_NAME}: ${TAGLINE}`, description: DESCRIPTION, images: [`${SITE_URL}/og.png`] },
   robots: { index: true, follow: true },
-  icons: { icon: [{ url: `${process.env.NEXT_PUBLIC_BASE_PATH || ""}/icon.svg`, type: "image/svg+xml" }] },
+  icons: { icon: [{ url: `${process.env.NEXT_PUBLIC_BASE_PATH || ""}/icon.svg`, type: "image/svg+xml" }], apple: [{ url: `${process.env.NEXT_PUBLIC_BASE_PATH || ""}/apple-icon.png`, sizes: "180x180" }] },
 };
 export const viewport: Viewport = {
-  themeColor: "#F8F9FB",
+  themeColor: "#FAF0E4",
 };
 
 const jsonLd = {
@@ -51,14 +55,14 @@ const jsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-IN" className={`${sans.variable} ${sansExt.variable} ${mono.variable}`} suppressHydrationWarning>
+    <html lang="en-IN" className={`${sans.variable} ${sansExt.variable} ${display.variable} ${mono.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         <link rel="preconnect" href={(process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000").replace(/\/api\/v1\/?$/, "")} crossOrigin="" />
       </head>
       <body className="min-h-screen font-sans">
-        <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-accent focus:px-3 focus:py-2 focus:text-bg">Skip to content</a>
+        <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-brand focus:px-3 focus:py-2 focus:text-ink">Skip to content</a>
         <Providers>{children}</Providers>
       </body>
     </html>

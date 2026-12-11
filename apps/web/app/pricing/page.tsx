@@ -20,11 +20,11 @@ export default function PricingPage() {
       <SiteHeader />
       <main id="main">
         <section className="border-b border-line">
-          <div className="mx-auto max-w-[1440px] px-5 pb-12 pt-10 md:px-8 md:pt-12">
-            <div className="max-w-2xl">
-              <div className="text-[13px] text-subtle">Pricing</div>
-              <h1 className="mt-2 text-[1.875rem] font-semibold leading-[1.15] tracking-[-0.02em] md:text-[2.25rem]">Plans priced by how many backtests and paper deployments you run</h1>
-              <p className="mt-3 text-base leading-relaxed text-muted">Market pages are free for everyone. Every plan includes Indian charge models, the strategy validator and the audit trail. Prices exclude 18% GST.</p>
+          <div className="container-x pb-14 pt-12 md:pt-16">
+            <div className="max-w-4xl">
+              <div className="eyebrow flex items-center gap-3"><span className="h-2 w-2 bg-brand" aria-hidden />Pricing</div>
+              <h1 className="mt-4 max-w-4xl font-display text-[clamp(2.25rem,4.6vw,3.75rem)] font-bold leading-[1.02] tracking-[-0.04em]">Pay for the testing you do, not for the data.</h1>
+              <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted">Plans are priced by how many backtests and paper deployments you run. Market pages are free for everyone. Every plan includes Indian charge models, the strategy validator and the audit trail. Prices exclude 18% GST.</p>
             </div>
             <div className="mt-8"><PricingPlans /></div>
             <ul className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-[13px] text-muted">

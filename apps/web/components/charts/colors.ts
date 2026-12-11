@@ -13,7 +13,9 @@ export function useChartColors() {
   const [c, setC] = useState(() => mk());
   function mk() {
     return {
-      accent: rgb(read("accent")), accentSoft: rgb(read("accent"), 0.18), accent2: rgb(read("accent-2")),
+      /* brand orange carries the primary series; ink/cream carries the second; a muted bronze the third */
+      accent: rgb(read("brand")), accentSoft: rgb(read("brand"), 0.22), accent2: rgb(read("fg"), 0.72),
+      series3: rgb(read("accent"), 0.9), series4: rgb(read("subtle")), band: rgb(read("subtle"), 0.7), bandSoft: rgb(read("subtle"), 0.35),
       up: rgb(read("up")), down: rgb(read("down")), downSoft: rgb(read("down"), 0.2),
       fg: rgb(read("fg")), muted: rgb(read("muted")), line: rgb(read("line"), 0.6), bg: rgb(read("surface")),
     };

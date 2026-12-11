@@ -58,8 +58,8 @@ export function PlatformOverview() {
         <section className="border-b border-line">
           <div className="mx-auto grid max-w-[1440px] items-start gap-10 px-5 pb-12 pt-10 md:px-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:pt-14">
             <div className="max-w-xl">
-              <div className="text-[13px] text-subtle">Platform</div>
-              <h1 className="mt-2 text-[1.875rem] font-semibold leading-[1.15] tracking-[-0.022em] md:text-[2.375rem]">Build a rule, backtest it on Indian charges, then paper trade it</h1>
+              <div className="eyebrow flex items-center gap-3"><span className="h-2 w-2 bg-brand" aria-hidden />Platform</div>
+              <h1 className="mt-4 font-display text-[clamp(2.25rem,4.2vw,3.5rem)] font-bold leading-[1.02] tracking-[-0.04em]">Build a rule, backtest it on Indian charges, then paper trade it</h1>
               <p className="mt-4 text-base leading-relaxed text-muted">
                 Strategies are written visually, in plain English or in JSON, and saved as versions. Each version can be backtested and run in a paper account. Broker execution stays off until regulation allows it.
               </p>

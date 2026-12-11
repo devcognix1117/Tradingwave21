@@ -21,8 +21,8 @@ export function PageHeader({ title, subtitle, actions, eyebrow }: { title: strin
   return (
     <div className="mb-6 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
       <div>
-        {eyebrow && <div className="mb-1 text-xs text-subtle">{eyebrow}</div>}
-        <h1 className="text-[1.5rem] font-semibold leading-tight tracking-[-0.015em] md:text-[1.75rem]">{title}</h1>
+        {eyebrow && <div className="eyebrow mb-2">{eyebrow}</div>}
+        <h1 className="font-display text-[1.75rem] font-bold leading-[1.05] tracking-[-0.035em] md:text-[2.25rem]">{title}</h1>
         {subtitle && <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-muted">{subtitle}</p>}
       </div>
       {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
@@ -122,7 +122,7 @@ export function Modal({ open, onClose, title, children, footer, wide }: { open: 
   if (!open) return null;
   return (
     <div className="fixed inset-0 z-50 grid place-items-center p-4" role="dialog" aria-modal="true" aria-label={title}>
-      <div className="absolute inset-0 bg-black/40" onClick={onClose} />
+      <div className="absolute inset-0 bg-ink/50" onClick={onClose} />
       <div ref={ref} className={cn("panel relative max-h-[90vh] w-full overflow-y-auto p-6 shadow-glass", wide ? "max-w-3xl" : "max-w-md")}>
         <div className="mb-4 flex items-start justify-between gap-4">
           <h2 className="text-base font-semibold tracking-tight">{title}</h2>

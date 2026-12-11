@@ -1,107 +1,57 @@
 "use client";
 import Link from "next/link";
-import { memo } from "react";
 import { ArrowRight } from "lucide-react";
-import { cn } from "@/lib/format";
-import { fmtChange, fmtPct, fmtPrice, useMarketSubscription, useQuote } from "@/lib/market";
-import { Ago, FlashNumber, StatusBadge } from "@/components/market/Status";
-import { useSessions, SessionChip } from "@/components/market/Sessions";
+import { motion, useReducedMotion } from "framer-motion";
+import { GradientWord, Lines, Scribble, EASE } from "@/components/motion/Text";
+import { Magnetic } from "@/components/motion/Magnetic";
+import { MarketOrbit } from "./MarketOrbit";
 
-const BOARD = ["NIFTY50", "SENSEX", "BANKNIFTY", "NIFTYFIN", "INDIAVIX", "USDINR", "GOLD", "BTCUSD"];
-const NAMES: Record<string, string> = { NIFTY50: "NIFTY 50", SENSEX: "SENSEX", BANKNIFTY: "BANK NIFTY", NIFTYFIN: "FINNIFTY", INDIAVIX: "INDIA VIX", USDINR: "USD/INR", GOLD: "Gold", BTCUSD: "BTC/USD" };
-
-const BoardRow = memo(function BoardRow({ id }: { id: string }) {
-  const q = useQuote(id);
-  const has = !!q && q.price !== null;
-  const tone = !has ? "" : (q!.change ?? 0) > 0 ? "text-up" : (q!.change ?? 0) < 0 ? "text-down" : "text-muted";
-  return (
-    <tr className="border-t border-line first:border-t-0">
-      <td className="py-2.5 pl-4 pr-2">
-        <div className="text-[13px] font-medium text-fg">{q?.short ?? NAMES[id] ?? id}</div>
-        <div className="truncate text-[11px] text-subtle sm:hidden">{q?.source ?? ""}</div>
-      </td>
-      <td className="px-2 py-2.5 text-right">
-        {has ? <FlashNumber value={q!.price} text={fmtPrice(q!.price, q!.decimals)} className="text-[13px] font-medium" />
-          : <span className="text-[12px] text-subtle">{q ? "Unavailable" : <span className="inline-block h-3.5 w-16 animate-pulse rounded-sm bg-raised align-middle" />}</span>}
-      </td>
-      <td className={cn("num hidden px-2 py-2.5 text-right text-[13px] md:table-cell", tone)}>{has ? fmtChange(q!.change, q!.decimals) : ""}</td>
-      <td className={cn("num px-2 py-2.5 text-right text-[13px]", tone)}>{has ? fmtPct(q!.change_pct) : ""}</td>
-      <td className="px-2 py-2.5">{q && <StatusBadge status={q.status} />}</td>
-      <td className="hidden max-w-[220px] truncate py-2.5 pl-2 pr-4 text-[12px] text-subtle sm:table-cell" title={q?.source ?? undefined}>{q?.source ?? ""}</td>
-    </tr>
-  );
-});
-
-function MarketBoard() {
-  useMarketSubscription(BOARD);
-  const { data } = useSessions();
-  const nifty = useQuote("NIFTY50");
-  const ex = (data?.exchanges ?? []).filter((s) => ["NSE", "BSE", "NYSE", "LSE", "TSE", "HKEX", "CRYPTO"].includes(s.id));
-  return (
-    <div className="overflow-hidden rounded-md border border-line bg-surface">
-      <div className="flex items-center justify-between gap-3 border-b border-line px-4 py-2.5">
-        <h2 className="text-[13px] font-semibold">Market board</h2>
-        <div className="flex items-center gap-3 text-[12px] text-subtle">
-          {nifty?.last_update ? <Ago ts={nifty.last_update} prefix="NIFTY updated " className="hidden sm:inline" /> : null}
-          <Link href="/markets" className="inline-flex items-center gap-1 text-accent hover:underline">All markets <ArrowRight size={12} /></Link>
-        </div>
-      </div>
-      <div className="overflow-x-auto">
-        <table className="w-full min-w-[340px] text-left">
-          <thead>
-            <tr className="border-b border-line text-[12px] text-subtle">
-              <th className="py-2 pl-4 pr-2 font-normal">Instrument</th>
-              <th className="px-2 py-2 text-right font-normal">Last</th>
-              <th className="hidden px-2 py-2 text-right font-normal md:table-cell">Change</th>
-              <th className="px-2 py-2 text-right font-normal">%</th>
-              <th className="px-2 py-2 font-normal">Status</th>
-              <th className="hidden py-2 pl-2 pr-4 font-normal sm:table-cell">Source</th>
-            </tr>
-          </thead>
-          <tbody>{BOARD.map((id) => <BoardRow key={id} id={id} />)}</tbody>
-        </table>
-      </div>
-      <div className="flex flex-wrap items-center gap-1.5 border-t border-line px-4 py-2.5">
-        <span className="mr-1 text-[12px] text-subtle">Sessions</span>
-        {ex.length ? ex.map((s) => <SessionChip key={s.id} s={s} />) : Array.from({ length: 6 }).map((_, i) => <span key={i} className="h-5 w-20 animate-pulse rounded-[4px] bg-raised" />)}
-      </div>
-    </div>
-  );
-}
-
-const FACTS: [string, string][] = [
-  ["Indian markets", "NIFTY, SENSEX and all NIFTY 50 stocks, delayed, with the source and update time shown"],
-  ["Crypto", "BTC, ETH, SOL and XRP streamed live from Coinbase, Kraken as fallback"],
-  ["Backtesting", "Rules tested on real historical bars with Indian charges and slippage"],
-  ["Paper trading", "Virtual money at delayed market prices; orders never reach a broker"],
-  ["Live orders", "Locked pending SEBI review and broker approval. Angel One links read-only"],
+const FACTS: [string, string, string][] = [
+  ["01", "Indian markets", "NIFTY, SENSEX and all fifty NIFTY 50 stocks, delayed, each with its source and update time"],
+  ["02", "Crypto", "BTC, ETH, SOL and XRP streamed from Coinbase, with Kraken as the fallback"],
+  ["03", "Backtesting", "Rules replayed on real historical bars with Indian charges and slippage"],
+  ["04", "Paper trading", "Virtual money at delayed market prices. Orders never reach a broker"],
+  ["05", "Live orders", "Locked until SEBI review and broker approval. Angel One links read-only"],
 ];
 
 export function Hero() {
+  const reduce = useReducedMotion();
   return (
-    <section className="border-b border-line">
-      <div className="mx-auto grid max-w-[1440px] gap-10 px-5 pb-12 pt-10 md:px-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-start lg:gap-14 lg:pb-14 lg:pt-14">
-        <div className="max-w-xl">
-          <h1 className="text-[1.875rem] font-semibold leading-[1.15] tracking-[-0.022em] md:text-[2.375rem]">
-            NSE, BSE and global markets, with the source on every price
+    <section className="relative overflow-hidden border-b border-line">
+      <div className="container-x grid grid-cols-[minmax(0,1fr)] gap-12 pb-14 pt-12 md:pt-16 xl:grid-cols-[minmax(0,1fr)_minmax(0,660px)] xl:items-center xl:gap-10 xl:pb-20 xl:pt-16">
+        <div className="relative z-10 max-w-[44rem]">
+          <motion.div className="eyebrow flex flex-wrap items-center gap-x-3 gap-y-1 leading-relaxed" initial={reduce ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.6 }}>
+            <span className="h-2 w-2 shrink-0 bg-brand" aria-hidden /><span>NSE · BSE · global markets</span><span className="hidden sm:inline">· the source on every price</span>
+          </motion.div>
+          <h1 className="mt-6 font-display text-[clamp(2.9rem,5.9vw,5.6rem)] font-bold leading-[0.96] tracking-[-0.045em] text-fg">
+            <Lines delay={0.1}>
+              <span>Trade the <GradientWord text="plan," from={0} to={0.92} delay={0.45} /></span>
+              <span>not the <Scribble kind="strike" delay={1.15} width={9}><span className="text-fg/35">noise.</span></Scribble></span>
+            </Lines>
           </h1>
-          <p className="mt-4 text-base leading-relaxed text-muted">
-            Follow Indian and world markets on delayed exchange data, then test trading rules on real historical bars and practise them with paper money. WaveAI answers questions about the same data.
-          </p>
-          <div className="mt-6 flex flex-wrap gap-2.5">
-            <Link href="/markets" className="btn-primary h-10 px-4">Open markets <ArrowRight size={15} /></Link>
-            <Link href="/signup" className="btn-ghost h-10 px-4">Create a free account</Link>
-          </div>
-          <dl className="mt-8 border-t border-line text-[13px]">
-            {FACTS.map(([k, v]) => (
-              <div key={k} className="grid grid-cols-[7.5rem_1fr] gap-3 border-b border-line py-2.5">
+          <motion.p className="mt-7 max-w-[34rem] text-[1.0625rem] leading-relaxed text-muted" initial={reduce ? false : { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease: EASE, delay: 0.55 }}>
+            Follow Indian and world markets on real, delayed data with the source and time beside every number. Test a rule on years of actual bars, rehearse it with paper money, and ask WaveAI what moved.
+          </motion.p>
+          <motion.div className="mt-8 flex flex-wrap items-center gap-3" initial={reduce ? false : { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease: EASE, delay: 0.7 }}>
+            <Magnetic><Link href="/markets" className="btn-primary group h-12 px-6 text-[14px]">Open the markets <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-1" /></Link></Magnetic>
+            <Magnetic><Link href="/app/backtest" className="btn-ghost h-12 px-6 text-[14px]">Run a backtest</Link></Magnetic>
+          </motion.div>
+          <motion.dl className="mt-12 border-t border-fg/80 text-[13px]" initial={reduce ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.8, delay: 0.9 }}>
+            {FACTS.map(([n, k, v]) => (
+              <div key={k} className="grid grid-cols-[2.25rem_1fr] items-baseline gap-x-2 gap-y-0.5 border-b border-line py-2.5 sm:grid-cols-[2.5rem_9rem_1fr]">
+                <span className="font-mono text-[10.5px] text-subtle">{n}</span>
                 <dt className="font-medium text-fg">{k}</dt>
-                <dd className="text-muted">{v}</dd>
+                <dd className="col-start-2 text-muted sm:col-start-auto">{v}</dd>
               </div>
             ))}
-          </dl>
+          </motion.dl>
         </div>
-        <MarketBoard />
+        <motion.div className="relative" initial={reduce ? false : { opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1.2, ease: EASE, delay: 0.2 }}>
+          <MarketOrbit />
+          <p className="mx-auto mt-4 max-w-md text-center text-[11.5px] leading-relaxed text-subtle">
+            Twelve markets, real quotes. Hover to pause, select one to hold it in the dial. Status, source and update time sit under every price.
+          </p>
+        </motion.div>
       </div>
     </section>
   );

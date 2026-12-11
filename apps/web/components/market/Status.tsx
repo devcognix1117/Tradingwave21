@@ -6,8 +6,8 @@ import { ago, retryConnection, useConnection, type FeedStatus } from "@/lib/mark
 
 const STYLE: Record<FeedStatus, { label: string; cls: string; dot: string; title: string }> = {
   live: { label: "Live", cls: "border-up/40 text-up bg-up/10", dot: "bg-up animate-pulse-dot", title: "Real-time data from the named source" },
-  delayed: { label: "Delayed", cls: "border-accent/35 text-accent bg-accent/5", dot: "bg-accent", title: "Real exchange data, delayed (typically ~15 minutes from the source, refreshed every 5–10 minutes while the market is open)" },
-  daily_reference: { label: "Daily reference", cls: "border-accent/35 text-accent bg-accent/5", dot: "bg-accent", title: "Official once-a-day reference rate (delayed). Not a live or tradable price" },
+  delayed: { label: "Delayed", cls: "border-fg/20 text-fg/80 bg-transparent", dot: "bg-brand", title: "Real exchange data, delayed (typically ~15 minutes from the source, refreshed every 5–10 minutes while the market is open)" },
+  daily_reference: { label: "Daily reference", cls: "border-fg/20 text-fg/80 bg-transparent", dot: "bg-brand", title: "Official once-a-day reference rate (delayed). Not a live or tradable price" },
   market_closed: { label: "Market closed", cls: "border-line text-muted bg-raised/60", dot: "bg-muted", title: "Last value printed; the market is closed now" },
   stale: { label: "Stale", cls: "border-warn/40 text-warn bg-warn/10", dot: "bg-warn", title: "Real value, older than expected for an open market" },
   awaiting_feed: { label: "Unavailable", cls: "border-line text-subtle bg-raised/60", dot: "bg-subtle", title: "No free source publishes this value: no number is shown" },
@@ -18,7 +18,7 @@ const STYLE: Record<FeedStatus, { label: string; cls: string; dot: string; title
 export const StatusBadge = memo(function StatusBadge({ status, className, compact }: { status: FeedStatus; className?: string; compact?: boolean }) {
   const s = STYLE[status] ?? STYLE.offline;
   return (
-    <span title={s.title} className={cn("inline-flex shrink-0 items-center gap-1.5 rounded-[3px] border px-1.5 py-px text-[10px] font-semibold uppercase tracking-[0.03em]", s.cls, className)}>
+    <span title={s.title} className={cn("inline-flex shrink-0 items-center gap-1.5 rounded-[2px] border px-1.5 py-px font-mono text-[9.5px] font-medium uppercase tracking-[0.08em]", s.cls, className)}>
       <span className={cn("h-1.5 w-1.5 rounded-full", s.dot)} aria-hidden />
       {!compact && s.label}
       {compact && <span className="sr-only">{s.label}</span>}

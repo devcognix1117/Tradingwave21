@@ -47,7 +47,7 @@ export default async function Page({ params }: { params: Promise<{ doc: string }
     <PageShell>
       <article className="mx-auto max-w-3xl px-5 py-16 md:py-24">
         <div className="label">Legal</div>
-        <h1 className="mt-3 text-4xl font-semibold tracking-tight">{d.title}</h1>
+        <h1 className="mt-3 font-display text-[clamp(2.25rem,4.5vw,3.5rem)] font-bold leading-[1.02] tracking-[-0.04em]">{d.title}</h1>
         {d.draft && <p className="mt-4 rounded-xl border border-warn/30 bg-warn/5 p-3 text-xs text-muted">Summary version — the full document is being finalised with legal counsel.</p>}
         <div className="mt-10 space-y-8">{d.body.map((b) => <section key={b.h}><h2 className="text-lg font-semibold">{b.h}</h2><p className="mt-2 leading-relaxed text-muted">{b.p}</p></section>)}</div>
       </article>

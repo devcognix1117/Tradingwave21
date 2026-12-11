@@ -5,68 +5,80 @@
 /* ---------- Design tokens (RGB triplets so Tailwind can apply alpha) ----------
    Paper background, ink-navy text, one blue accent for links and primary actions.
    Green and red are reserved for price change. Dark mode is the same palette on deep navy-charcoal. */
+/* ---------- Design tokens (RGB triplets so Tailwind can apply alpha) ----------
+   Cream paper, warm near-black ink, one vivid orange. `brand` is the vivid orange for fills (always with ink text);
+   `accent` is a deeper orange that passes 4.5:1 as text on cream. Green and red are kept for price change only. */
 :root {
-  --bg: 248 249 251;        /* #F8F9FB paper */
-  --surface: 255 255 255;
-  --raised: 240 243 247;
-  --line: 222 227 235;      /* #DEE3EB */
-  --fg: 14 27 48;           /* #0E1B30 ink navy */
-  --muted: 72 86 108;
-  --subtle: 104 117 138;
-  --accent: 30 79 216;      /* #1E4FD8 */
-  --accent-2: 72 86 108;
-  --up: 4 120 87;           /* #047857 */
-  --down: 196 33 52;        /* #C42134 */
-  --warn: 161 98 7;
-  --grid: 14 27 48;
-  --shadow: 14 27 48;
+  --bg: 250 240 228;        /* #FAF0E4 cream */
+  --surface: 255 249 241;   /* #FFF9F1 */
+  --raised: 243 229 211;    /* #F3E5D3 */
+  --line: 226 210 189;      /* #E2D2BD */
+  --fg: 20 17 15;           /* #14110F ink */
+  --muted: 94 84 75;        /* #5E544B */
+  --subtle: 116 104 92;     /* #74685C */
+  --accent: 176 72 6;       /* #B04806 text orange */
+  --accent-2: 94 84 75;
+  --brand: 255 122 26;      /* #FF7A1A vivid orange */
+  --ink: 20 17 15;
+  --cream: 250 240 228;
+  --up: 14 122 67;          /* #0E7A43 */
+  --down: 192 38 45;        /* #C0262D */
+  --warn: 150 92 6;
+  --grid: 20 17 15;
+  --shadow: 60 38 14;
   color-scheme: light;
 }
-.dark {
-  --bg: 10 16 28;           /* #0A101C deep navy-charcoal */
-  --surface: 15 23 38;      /* #0F1726 */
-  --raised: 23 33 52;
-  --line: 36 48 70;
-  --fg: 226 232 242;
-  --muted: 152 165 186;
-  --subtle: 113 127 150;
-  --accent: 96 140 255;     /* #608CFF, same blue lifted for contrast on navy */
-  --accent-2: 152 165 186;
-  --up: 34 184 120;
-  --down: 244 92 102;
-  --warn: 228 164 64;
-  --grid: 226 232 242;
+.dark, .ink-zone {
+  --bg: 18 16 14;           /* #12100E */
+  --surface: 27 24 21;      /* #1B1815 */
+  --raised: 37 33 29;
+  --line: 58 51 44;
+  --fg: 245 234 220;        /* #F5EADC */
+  --muted: 191 178 163;
+  --subtle: 158 145 131;
+  --accent: 255 143 63;     /* #FF8F3F */
+  --accent-2: 191 178 163;
+  --brand: 255 122 26;
+  --up: 60 196 127;
+  --down: 242 95 92;
+  --warn: 230 170 70;
+  --grid: 245 234 220;
   --shadow: 0 0 0;
-  color-scheme: dark;
 }
+.dark { color-scheme: dark; }
+.ink-zone { color: rgb(var(--fg)); background: rgb(var(--bg)); }
 
 html, body { background: rgb(var(--bg)); color: rgb(var(--fg)); }
 html { font-size: 16px; }
 body { font-size: 0.9375rem; line-height: 1.55; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; font-variant-numeric: tabular-nums; }
-h1, h2, h3, h4 { letter-spacing: -0.011em; font-weight: 600; }
-/* Legacy class kept so older markup renders in the one UI family. */
-.font-display { font-family: inherit; font-weight: 600; letter-spacing: -0.015em; }
+body { font-feature-settings: "cv11", "ss01", "tnum"; }
+h1, h2, h3, h4 { letter-spacing: -0.018em; font-weight: 600; font-family: var(--font-display), var(--font-sans), system-ui, sans-serif; }
+.font-display { font-family: var(--font-display), var(--font-sans), system-ui, sans-serif; font-weight: 600; letter-spacing: -0.03em; }
 .num { font-variant-numeric: tabular-nums; font-feature-settings: "tnum"; }
 code, pre, kbd, .font-mono { font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace; }
 
-::selection { background: rgb(var(--accent) / 0.25); }
+::selection { background: rgb(var(--brand)); color: rgb(var(--ink)); }
 
-*:focus-visible { outline: 2px solid rgb(var(--accent)); outline-offset: 2px; border-radius: 3px; }
+*:focus-visible { outline: 2px solid rgb(var(--brand)); outline-offset: 2px; }
+html { scroll-padding-top: 84px; }
 
 @layer components {
   .glass { @apply rounded-md border border-line bg-surface; }
   .panel { @apply rounded-md border border-line bg-surface; }
   .label { @apply text-xs font-medium text-subtle; }
+  .eyebrow { @apply font-mono text-[11px] font-normal uppercase tracking-[0.16em] text-subtle; }
+  .container-x { @apply mx-auto w-full max-w-[1440px] px-5 md:px-8 lg:px-12; }
   .input {
     @apply w-full rounded-[5px] border border-line bg-bg px-3 py-2 text-sm text-fg placeholder:text-subtle
       transition-colors focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent/40;
   }
   .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-[5px] px-3.5 py-2 text-sm font-medium transition-colors
+    @apply inline-flex items-center justify-center gap-2 rounded-[3px] px-3.5 py-2 text-sm font-medium tracking-[-0.005em] transition-[color,background-color,border-color,transform] duration-200
       disabled:cursor-not-allowed disabled:opacity-50;
   }
-  .btn-primary { @apply btn bg-accent text-white hover:bg-accent/90 dark:text-[#0A101C]; }
-  .btn-ghost { @apply btn border border-line bg-transparent text-fg hover:bg-raised; }
+  .btn-primary { @apply btn bg-brand text-ink hover:bg-ink hover:text-cream dark:hover:bg-cream dark:hover:text-ink; }
+  .btn-ink { @apply btn bg-fg text-bg hover:bg-brand hover:text-ink; }
+  .btn-ghost { @apply btn border border-fg/25 bg-transparent text-fg hover:border-fg hover:bg-fg/[0.04]; }
   .btn-danger { @apply btn border border-down/40 text-down hover:bg-down/10; }
   .chip { @apply inline-flex items-center gap-1 rounded-[4px] border border-line px-1.5 py-0.5 text-[11px] font-medium text-muted; }
   .grid-bg { background-image: none; }
@@ -87,12 +99,23 @@ code, pre, kbd, .font-mono { font-family: var(--font-mono), ui-monospace, SFMono
 .marquee-mask { mask-image: linear-gradient(90deg, transparent, #000 3%, #000 97%, transparent); }
 .marquee-track:hover, .marquee-track:focus-within { animation-play-state: paused; }
 .scrollbar-none { scrollbar-width: none; } .scrollbar-none::-webkit-scrollbar { display: none; }
-.tab-active { color: rgb(var(--fg)); background: rgb(var(--raised)); box-shadow: inset 0 0 0 1px rgb(var(--line)); }
+.tab-active { color: rgb(var(--fg)); background: rgb(var(--raised)); box-shadow: inset 0 -2px 0 rgb(var(--brand)); }
 
 /* Long-form text (legal, learn, about) */
 .prose-tw p { line-height: 1.65; }
 
+/* ---------- Brand motion ---------- */
+.tw-pen { stroke-dasharray: 1; stroke-dashoffset: 1; animation: tw-pen 1.6s cubic-bezier(.65,0,.35,1) .25s forwards; }
+@keyframes tw-pen { to { stroke-dashoffset: 0; } }
+.tw-connector { stroke-dasharray: 1; stroke-dashoffset: 1; animation: tw-pen .75s cubic-bezier(.65,0,.35,1) forwards; }
+.link-u { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .35s cubic-bezier(.22,1,.36,1); }
+.link-u:hover { background-size: 100% 1px; }
+.rule-num { font-variant-numeric: tabular-nums; }
+@keyframes tw-blink { 0%,100% { opacity: 1 } 50% { opacity: .35 } }
+.tw-live-dot { animation: tw-blink 1.6s ease-in-out infinite; }
+
 @media (prefers-reduced-motion: reduce) {
+  .tw-pen, .tw-connector { animation: none; stroke-dashoffset: 0; }
   .marquee-track { animation: none !important; transform: none !important; }
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }

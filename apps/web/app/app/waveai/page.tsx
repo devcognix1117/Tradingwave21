@@ -252,8 +252,8 @@ function Workspace() {
       <div className="flex flex-wrap items-center justify-between gap-2 md:items-end md:gap-3">
         <div>
           <div className="label mb-1 hidden md:block">Assistant</div>
-          <h1 className="flex items-center gap-2 text-xl font-semibold tracking-tight md:text-[28px]">
-            <span className="bg-accent bg-clip-text text-transparent">WaveAI</span>
+          <h1 className="flex items-center gap-2 font-display text-[1.75rem] font-bold tracking-[-0.035em] md:text-[2.25rem]">
+            <span>Wave<span className="text-brand">AI</span></span>
             <span className="text-fg">workspace</span>
           </h1>
         </div>

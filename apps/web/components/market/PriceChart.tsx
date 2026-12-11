@@ -156,10 +156,10 @@ export const PriceChart = forwardRef<ChartHandle, Props>(function PriceChart({ d
       series.current.push(v);
       volSeries.current = v;
     }
-    if (overlays.has("ema")) line(ind[SPEC.ema]?.value, "#5ec4d8", 0, 2);
+    if (overlays.has("ema")) line(ind[SPEC.ema]?.value, c.series3, 0, 2);
     if (overlays.has("sma")) line(ind[SPEC.sma]?.value, c.accent2, 0, 2);
-    if (overlays.has("vwap")) line(ind[SPEC.vwap]?.value, "#c084fc", 0, 2, true);
-    if (overlays.has("bb")) { const b = ind[SPEC.bb]; line(b?.upper, "rgba(148,163,184,.8)"); line(b?.middle, "rgba(148,163,184,.5)", 0, 1, true); line(b?.lower, "rgba(148,163,184,.8)"); }
+    if (overlays.has("vwap")) line(ind[SPEC.vwap]?.value, c.series4, 0, 2, true);
+    if (overlays.has("bb")) { const b = ind[SPEC.bb]; line(b?.upper, c.band); line(b?.middle, c.bandSoft, 0, 1, true); line(b?.lower, c.band); }
     if (overlays.has("supertrend") && ind[SPEC.supertrend]) {
       const st = ind[SPEC.supertrend];
       const s = ch.addSeries(LineSeries, { lineWidth: 2, priceLineVisible: false, lastValueVisible: false, crosshairMarkerVisible: false });
@@ -169,9 +169,9 @@ export const PriceChart = forwardRef<ChartHandle, Props>(function PriceChart({ d
     let pane = 1;
     if (overlays.has("rsi") && ind[SPEC.rsi]) {
       line(ind[SPEC.rsi].value, c.accent, pane, 2);
-      const g = ch.addSeries(LineSeries, { color: "rgba(148,163,184,.35)", lineWidth: 1, lineStyle: LineStyle.Dotted, priceLineVisible: false, lastValueVisible: false, crosshairMarkerVisible: false }, pane);
+      const g = ch.addSeries(LineSeries, { color: c.bandSoft, lineWidth: 1, lineStyle: LineStyle.Dotted, priceLineVisible: false, lastValueVisible: false, crosshairMarkerVisible: false }, pane);
       g.setData([...bars.map((b) => ({ time: T(b.t), value: 70 }))]); series.current.push(g);
-      const g2 = ch.addSeries(LineSeries, { color: "rgba(148,163,184,.35)", lineWidth: 1, lineStyle: LineStyle.Dotted, priceLineVisible: false, lastValueVisible: false, crosshairMarkerVisible: false }, pane);
+      const g2 = ch.addSeries(LineSeries, { color: c.bandSoft, lineWidth: 1, lineStyle: LineStyle.Dotted, priceLineVisible: false, lastValueVisible: false, crosshairMarkerVisible: false }, pane);
       g2.setData([...bars.map((b) => ({ time: T(b.t), value: 30 }))]); series.current.push(g2);
       pane++;
     }
@@ -180,7 +180,7 @@ export const PriceChart = forwardRef<ChartHandle, Props>(function PriceChart({ d
       const h = ch.addSeries(HistogramSeries, { priceLineVisible: false, lastValueVisible: false }, pane);
       h.setData(bars.map((b, i) => (m.hist?.[i] === null || m.hist?.[i] === undefined ? { time: T(b.t) } : { time: T(b.t), value: m.hist[i] as number, color: (m.hist[i] as number) >= 0 ? c.accentSoft : c.downSoft })));
       series.current.push(h);
-      line(m.macd, c.accent2, pane, 2); line(m.signal, "#5ec4d8", pane, 1);
+      line(m.macd, c.accent2, pane, 2); line(m.signal, c.series3, pane, 1);
       pane++;
     }
     const panes = ch.panes();

@@ -50,7 +50,7 @@ export function CheckoutDialog({ checkout, onClose, onDone }: { checkout: Checko
         if (cancelled || !window.Razorpay || !checkout.key_id) return;
         const rzp = new window.Razorpay({
           key: checkout.key_id, order_id: checkout.order_id, amount: checkout.amount_minor, currency: checkout.currency,
-          name: checkout.name, description: checkout.description, prefill: checkout.prefill, theme: { color: "#0d9488" },
+          name: checkout.name, description: checkout.description, prefill: checkout.prefill, theme: { color: "#FF7A1A" },
           handler: async (r) => { try { onDone(await confirm(checkout, r)); } catch (e) { onDone({ ok: false, message: errMsg(e) }); } },
           modal: { ondismiss: onClose },
         });

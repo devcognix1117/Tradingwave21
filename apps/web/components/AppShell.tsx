@@ -93,15 +93,16 @@ export function AppShell({ children, admin = false }: { children: React.ReactNod
     <nav aria-label={admin ? "Admin" : "Application"} className="flex-1 space-y-5 overflow-y-auto px-2.5 py-4">
       {nav.map((g) => (
         <div key={g.group}>
-          {!compact && <div className="mb-1.5 px-2.5 text-xs font-medium text-subtle">{g.group}</div>}
+          {!compact && <div className="eyebrow mb-2 px-2.5 !text-[10px]">{g.group}</div>}
           <ul className="space-y-0.5">
             {g.items.map((it) => {
               const active = isActive(it.href, it.exact);
               return (
                 <li key={it.href}>
                   <Link href={it.href} aria-current={active ? "page" : undefined} title={compact ? it.label : undefined}
-                    className={cn("group relative flex items-center gap-2.5 rounded-[4px] px-2.5 py-1.5 text-sm transition-colors",
-                      active ? "bg-raised font-medium text-fg" : "text-muted hover:bg-raised/60 hover:text-fg", compact && "justify-center")}>
+                    className={cn("group relative flex items-center gap-2.5 rounded-[2px] px-2.5 py-1.5 text-sm transition-colors",
+                      active ? "bg-fg/[0.08] font-medium text-fg" : "text-muted hover:bg-fg/[0.05] hover:text-fg", compact && "justify-center")}>
+                    <span aria-hidden className={cn("absolute inset-y-1 left-0 w-[2px] bg-brand transition-opacity", active ? "opacity-100" : "opacity-0")} />
                                         <it.icon size={15} aria-hidden />
                     {!compact && <span>{it.label}</span>}
                   </Link>
@@ -151,7 +152,7 @@ export function AppShell({ children, admin = false }: { children: React.ReactNod
   return (
     <div className="flex min-h-screen">
       {/* Desktop sidebar */}
-      <aside className={cn("sticky top-0 hidden h-screen shrink-0 flex-col border-r border-line bg-surface transition-[width] lg:flex", collapsed ? "w-[68px]" : "w-60")}>
+      <aside className={cn("ink-zone sticky top-0 hidden h-screen shrink-0 flex-col border-r border-line transition-[width] lg:flex", collapsed ? "w-[68px]" : "w-60")}>
         <div className={cn("flex h-14 items-center border-b border-line px-4", collapsed ? "justify-center" : "justify-between")}>
           {collapsed ? <Link href={guest ? "/" : "/app"} aria-label="Home"><LogoMark /></Link> : <Logo href={guest ? "/" : "/app"} />}
           {!collapsed && admin && <span className="chip">Admin</span>}
@@ -166,8 +167,8 @@ export function AppShell({ children, admin = false }: { children: React.ReactNod
       {/* Mobile drawer */}
       {mobileOpen && (
         <div className="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true" aria-label="Navigation">
-          <div className="absolute inset-0 bg-black/40" onClick={() => setMobileOpen(false)} />
-          <aside className="absolute inset-y-0 left-0 flex w-72 flex-col border-r border-line bg-surface">
+          <div className="absolute inset-0 bg-ink/50" onClick={() => setMobileOpen(false)} />
+          <aside className="ink-zone absolute inset-y-0 left-0 flex w-72 flex-col border-r border-line">
             <div className="flex h-14 items-center justify-between border-b border-line px-4">
               <Logo href={guest ? "/" : "/app"} />
               <button className="btn-ghost h-9 w-9 !p-0" onClick={() => setMobileOpen(false)} aria-label="Close navigation"><X size={16} /></button>
